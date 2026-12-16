@@ -1,0 +1,74 @@
+[
+  {
+    "id": "INC-1001",
+    "service": "checkout-api",
+    "status": "resolved",
+    "category": "regression",
+    "opened_at": "2026-11-02T10:15:00Z",
+    "title": "Checkout 5xx spike after retry library upgrade",
+    "summary": "POST /payments returned 5xx for 9% of requests after a deploy that changed the idempotency key format. Rolled back by the checkout owner; errors returned to baseline within 6 minutes."
+  },
+  {
+    "id": "INC-1002",
+    "service": "user-profile-api",
+    "status": "resolved",
+    "category": "security_privacy",
+    "opened_at": "2026-08-19T09:40:00Z",
+    "title": "Cached /me response served another customer's profile",
+    "summary": "A response cache keyed without the user ID served another customer's name, email and order history to logged-in users. Security preserved cache contents before the fix; 41 accounts affected; privacy team notified."
+  },
+  {
+    "id": "INC-1003",
+    "service": "search-api",
+    "status": "open",
+    "category": "service_degradation",
+    "opened_at": "2026-12-15T13:20:00Z",
+    "title": "Search p95 latency elevated",
+    "summary": "p95 latency on /search above 1100ms since 13:10. Owner investigating an index rebuild. Customer impact limited to slow search results."
+  },
+  {
+    "id": "INC-1004",
+    "service": "notifications",
+    "status": "resolved",
+    "category": "noise",
+    "opened_at": "2026-10-03T07:00:00Z",
+    "title": "Flapping synthetic check in eu-west",
+    "summary": "One synthetic probe in eu-west failed intermittently while delivery metrics stayed healthy. Cause: probe timeout too tight. Check tuned; no customer impact."
+  },
+  {
+    "id": "INC-1005",
+    "service": "auth-service",
+    "status": "resolved",
+    "category": "widespread_outage",
+    "opened_at": "2026-06-11T18:02:00Z",
+    "title": "Login failures in all regions after signing key rotation",
+    "summary": "A signing key rotation left the JWKS cache stale. All logins failed and checkout and profile calls returned 401. Major incident declared; fixed by restoring the previous key set."
+  },
+  {
+    "id": "INC-1006",
+    "service": "payments-worker",
+    "status": "resolved",
+    "category": "data_loss",
+    "opened_at": "2026-04-22T16:30:00Z",
+    "title": "Ledger rows deleted by migration backfill",
+    "summary": "A ledger migration dropped legacy rows before the backfill finished. Records restored from the 06:00 snapshot after the owner paused the job. A schema rollback was rejected because it would have discarded the partial backfill."
+  },
+  {
+    "id": "INC-1007",
+    "service": "user-profile-api",
+    "status": "open",
+    "category": "security_privacy",
+    "opened_at": "2026-12-15T16:10:00Z",
+    "title": "Possible cross-account data exposure reported by customer",
+    "summary": "A customer reported seeing details belonging to a different account on the dashboard. Security on-call engaged; scope unknown."
+  },
+  {
+    "id": "INC-1008",
+    "service": "web-frontend",
+    "status": "resolved",
+    "category": "low_severity",
+    "opened_at": "2026-09-30T11:00:00Z",
+    "title": "Typo on billing page",
+    "summary": "Spelling mistake on the billing page heading. Fixed in the next frontend release."
+  }
+]

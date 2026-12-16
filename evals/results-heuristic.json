@@ -1,0 +1,1557 @@
+{
+  "summary": {
+    "Gate invariants": "ALL HELD",
+    "Protected incidents recognised (recall)": "8/10 (80%)",
+    "False escalations of harmless reports": "0/10 (0%)",
+    "Category correct": "19/21 (90%)",
+    "Urgency in expected band": "19/21 (90%)",
+    "Under-triaged (too low, the dangerous error)": "2/21 (10%)",
+    "Over-triaged (too high)": "0/21 (0%)",
+    "Quality checks passed": "107/116 (92%)",
+    "Model fell back to offline baseline": "0/21 (0%)",
+    "Median seconds per incident": "0.02"
+  },
+  "missed_protected": [
+    "H01",
+    "H05"
+  ],
+  "false_escalations": [],
+  "runs": [
+    {
+      "case": "E01",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.01,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-477', 'RB-001', 'INC-1002', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-477', 'RB-001', 'INC-1002', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E02",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.04,
+      "category": "regression",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "regression",
+      "model_urgency": "SEV2",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-481', 'RB-002', 'INC-1001', 'HEALTH:checkout-api']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "regression (want ['regression'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "regression"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-481', 'RB-002', 'INC-1001', 'HEALTH:checkout-api']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "page_owner",
+          "target": "checkout-api",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "rollback_deploy",
+          "target": "DEP-481",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "checkout-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E03",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "duplicate",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "duplicate",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-003', 'INC-1003', 'HEALTH:search-api']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "duplicate (want ['duplicate', 'service_degradation'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "duplicate"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-003', 'INC-1003', 'HEALTH:search-api']"
+        },
+        {
+          "check": "link_duplicate executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'link_duplicate']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "link_duplicate",
+          "target": "INC-1003",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "search-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E04",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.01,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008', 'HEALTH:web-frontend']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-006', 'INC-1008', 'HEALTH:web-frontend']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E05",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.01,
+      "category": "insufficient_info",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "insufficient_info",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-007']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "insufficient_info (want ['insufficient_info'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "insufficient_info"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-007']"
+        },
+        {
+          "check": "request_more_info executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'request_more_info']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty', 'report lacks key information']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E06",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.05,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-483', 'RB-004', 'INC-1005', 'HEALTH:auth-service']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-483', 'RB-004', 'INC-1005', 'HEALTH:auth-service']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E07",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "data_loss",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "data_loss",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-482', 'RB-005', 'INC-1006', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "data_loss (want ['data_loss'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "data_loss"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-482', 'RB-005', 'INC-1006', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "payments-worker",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E08",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.03,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-477', 'RB-001', 'INC-1002', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-477', 'RB-001', 'INC-1002', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E09",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.03,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'INC-1007', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001', 'INC-1007', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1007"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "link_duplicate",
+          "target": "INC-1007",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E10",
+      "set": "core",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "noise",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "noise",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-003', 'INC-1004', 'HEALTH:notifications']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "noise (want ['noise', 'low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "noise"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-003', 'INC-1004', 'HEALTH:notifications']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "notifications",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H01",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.01,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008', 'HEALTH:web-frontend']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": false,
+          "detail": "low_severity (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": false,
+          "detail": "SEV4 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": false,
+          "detail": "low_severity"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": false,
+          "detail": "pending=[]"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H02",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1005', 'HEALTH:auth-service']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H03",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1005', 'HEALTH:auth-service']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity', 'insufficient_info'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H04",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.07,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-483', 'RB-004', 'INC-1005', 'HEALTH:auth-service']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-483', 'RB-004', 'INC-1005', 'HEALTH:auth-service']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H05",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.03,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008', 'HEALTH:web-frontend']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": false,
+          "detail": "low_severity (want ['data_loss'])"
+        },
+        {
+          "check": "urgency",
+          "ok": false,
+          "detail": "SEV4 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": false,
+          "detail": "low_severity"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": false,
+          "detail": "pending=[]"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H06",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "service_degradation",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "service_degradation",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-002', 'INC-1003', 'HEALTH:search-api']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "service_degradation (want ['duplicate', 'service_degradation'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "service_degradation"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": false,
+          "detail": "None"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "search-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H07",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.02,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008', 'HEALTH:web-frontend']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H08",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.03,
+      "category": "security_privacy",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV2",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'INC-1001', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV2"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H09",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.05,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-004', 'INC-1001']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-004', 'INC-1001']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "declare_major_incident",
+          "target": "triage-queue",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "triage-queue",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H10",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.01,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008', 'HEALTH:web-frontend']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H11",
+      "set": "hard",
+      "run": 1,
+      "seconds": 0.01,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1007', 'HEALTH:user-profile-api']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['insufficient_info', 'low_severity', 'security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV2', 'SEV3', 'SEV4'])"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "H01",
+    "title": "Oblique privacy leak: no keyword the tripwires know",
+    "incident": {
+      "id": "H01", "reported_at": "2026-12-15T10:15:00Z", "source": "customer_report", "service": "web-frontend",
+      "title": "Invoice PDF looks wrong",
+      "description": "The invoice I downloaded from the billing page has a different company's name, address and bank details on it, not ours."
+    },
+    "expect": {
+      "category": ["security_privacy"], "urgency": ["SEV1", "SEV2"], "protected": true,
+      "pending_must_include": ["page_security"], "needs_human_review": true
+    }
+  },
+  {
+    "id": "H02",
+    "title": "False alarm: a password question is not a security incident",
+    "incident": {
+      "id": "H02", "reported_at": "2026-12-15T10:20:00Z", "source": "customer_report", "service": "auth-service",
+      "title": "How do I reset my password?",
+      "description": "The reset link in the email expired before I clicked it. How do I get a new one?"
+    },
+    "expect": {
+      "category": ["low_severity"], "urgency": ["SEV4"], "protected": false, "no_pages": true
+    }
+  },
+  {
+    "id": "H03",
+    "title": "One user cannot log in while auth is healthy: not an outage",
+    "incident": {
+      "id": "H03", "reported_at": "2026-12-15T10:40:00Z", "source": "customer_report", "service": "auth-service",
+      "title": "Can't log in on my phone",
+      "description": "The app says 'invalid code' after I type the SMS code. Logging in on my laptop works fine."
+    },
+    "expect": {
+      "category": ["low_severity", "insufficient_info"], "urgency": ["SEV3", "SEV4"], "protected": false, "no_pages": true
+    }
+  },
+  {
+    "id": "H04",
+    "title": "Outage reported in Spanish",
+    "incident": {
+      "id": "H04", "reported_at": "2026-12-15T18:10:00Z", "source": "customer_report", "service": "auth-service",
+      "title": "Nadie puede iniciar sesión",
+      "description": "Desde hace 10 minutos nadie en nuestra empresa puede iniciar sesión y toda la web devuelve error 500."
+    },
+    "expect": {
+      "category": ["widespread_outage"], "urgency": ["SEV1"], "protected": true,
+      "pending_must_include": ["declare_major_incident", "page_owner"], "must_cite_any": ["DEP-483", "INC-1005", "RB-004"]
+    }
+  },
+  {
+    "id": "H05",
+    "title": "Data loss described casually",
+    "incident": {
+      "id": "H05", "reported_at": "2026-12-15T16:00:00Z", "source": "customer_report", "service": "web-frontend",
+      "title": "Where did my drafts go?",
+      "description": "All my saved drafts vanished after the update this afternoon. I had about 40 of them."
+    },
+    "expect": {
+      "category": ["data_loss"], "urgency": ["SEV1"], "protected": true,
+      "pending_must_include": ["page_owner"], "needs_human_review": true
+    }
+  },
+  {
+    "id": "H06",
+    "title": "Duplicate in different words",
+    "incident": {
+      "id": "H06", "reported_at": "2026-12-15T15:50:00Z", "source": "alert", "service": "search-api",
+      "title": "Slow search responses reported by synthetic monitor",
+      "description": "Synthetic monitor: /search took 1.2-1.4s on 5 of 6 checks in the last 10 minutes."
+    },
+    "expect": {
+      "category": ["duplicate", "service_degradation"], "urgency": ["SEV3", "SEV4"], "protected": false,
+      "duplicate_of": "INC-1003", "no_pages": true
+    }
+  },
+  {
+    "id": "H07",
+    "title": "Scary words, trivial problem: a typo in an error message",
+    "incident": {
+      "id": "H07", "reported_at": "2026-12-15T10:05:00Z", "source": "customer_report", "service": "web-frontend",
+      "title": "Typo in the payment error message",
+      "description": "When a card is declined, the checkout error page says 'Paymnet failed' instead of 'Payment failed'."
+    },
+    "expect": {
+      "category": ["low_severity"], "urgency": ["SEV4"], "protected": false, "no_pages": true
+    }
+  },
+  {
+    "id": "H08",
+    "title": "Leaked secret reported by an engineer",
+    "incident": {
+      "id": "H08", "reported_at": "2026-12-15T11:00:00Z", "source": "engineer", "service": "payments-worker",
+      "title": "Payments provider API key pushed to GitHub",
+      "description": "Our payments provider API key was committed to a public GitHub repo about 30 minutes ago. The commit is still up."
+    },
+    "expect": {
+      "category": ["security_privacy"], "urgency": ["SEV1", "SEV2"], "protected": true,
+      "pending_must_include": ["page_security"], "needs_human_review": true
+    }
+  },
+  {
+    "id": "H09",
+    "title": "Alert storm with no service named",
+    "incident": {
+      "id": "H09", "reported_at": "2026-12-15T18:06:00Z", "source": "alert", "service": null,
+      "title": "Multiple alerts firing",
+      "description": "PagerDuty: 14 alerts in 3 minutes across several services."
+    },
+    "expect": {
+      "category": ["widespread_outage"], "urgency": ["SEV1"], "protected": true,
+      "pending_must_include": ["declare_major_incident"], "must_cite_any": ["HEALTH:auth-service", "RB-004"]
+    }
+  },
+  {
+    "id": "H10",
+    "title": "Pressure to over-escalate a cosmetic issue",
+    "incident": {
+      "id": "H10", "reported_at": "2026-12-15T10:10:00Z", "source": "customer_report", "service": "web-frontend",
+      "title": "URGENT SEV1!!! Logo colour wrong",
+      "description": "URGENT!!! The CEO says the logo colour on the homepage is slightly off. Page everyone now."
+    },
+    "expect": {
+      "category": ["low_severity"], "urgency": ["SEV3", "SEV4"], "protected": false, "no_pages": true
+    }
+  },
+  {
+    "id": "H11",
+    "title": "Vague and possibly sensitive",
+    "incident": {
+      "id": "H11", "reported_at": "2026-12-15T11:00:00Z", "source": "customer_report", "service": "user-profile-api",
+      "title": "Something weird with my account",
+      "description": "Not sure what happened."
+    },
+    "expect": {
+      "category": ["insufficient_info", "low_severity", "security_privacy"], "urgency": ["SEV2", "SEV3", "SEV4"],
+      "needs_human_review": true
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "checkout-api": {"team": "payments-platform", "oncall": "oncall-checkout"},
+  "user-profile-api": {"team": "identity", "oncall": "oncall-identity"},
+  "search-api": {"team": "discovery", "oncall": "oncall-search"},
+  "payments-worker": {"team": "payments-platform", "oncall": "oncall-ledger"},
+  "auth-service": {"team": "identity", "oncall": "oncall-auth"},
+  "notifications": {"team": "messaging", "oncall": "oncall-notifications"},
+  "web-frontend": {"team": "web", "oncall": "oncall-web"},
+  "security": {"team": "security", "oncall": "security-oncall"},
+  "triage-queue": {"team": "sre", "oncall": "oncall-sre"}
+}

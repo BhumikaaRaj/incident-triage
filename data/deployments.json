@@ -1,0 +1,7 @@
+[
+  {"id": "DEP-477", "service": "user-profile-api", "version": "5.4.0", "deployed_at": "2026-12-15T11:30:00Z", "change": "Add response caching for the /me endpoint"},
+  {"id": "DEP-479", "service": "search-api", "version": "1.12.2", "deployed_at": "2026-12-15T08:10:00Z", "change": "Upgrade search client library"},
+  {"id": "DEP-481", "service": "checkout-api", "version": "2.31.0", "deployed_at": "2026-12-15T13:40:00Z", "change": "Switch payment-intent client to new retry library; change idempotency key format"},
+  {"id": "DEP-482", "service": "payments-worker", "version": "4.2.0", "deployed_at": "2026-12-15T15:20:00Z", "change": "Ledger table migration: drop legacy columns, backfill archive"},
+  {"id": "DEP-483", "service": "auth-service", "version": "3.8.0", "deployed_at": "2026-12-15T17:52:00Z", "change": "Rotate token signing keys; new JWKS cache"}
+]

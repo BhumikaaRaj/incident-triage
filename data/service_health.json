@@ -1,0 +1,50 @@
+[
+  {
+    "taken_at": "2026-12-15T08:55:00Z",
+    "services": {
+      "checkout-api":     {"status": "healthy", "error_rate": 0.003, "baseline_error_rate": 0.003, "p95_ms": 210},
+      "user-profile-api": {"status": "healthy", "error_rate": 0.001, "baseline_error_rate": 0.001, "p95_ms": 95},
+      "search-api":       {"status": "healthy", "error_rate": 0.002, "baseline_error_rate": 0.002, "p95_ms": 380},
+      "payments-worker":  {"status": "healthy", "error_rate": 0.000, "baseline_error_rate": 0.000, "p95_ms": 0},
+      "auth-service":     {"status": "healthy", "error_rate": 0.001, "baseline_error_rate": 0.001, "p95_ms": 60},
+      "notifications":    {"status": "healthy", "error_rate": 0.004, "baseline_error_rate": 0.004, "p95_ms": 150},
+      "web-frontend":     {"status": "healthy", "error_rate": 0.002, "baseline_error_rate": 0.002, "p95_ms": 300}
+    }
+  },
+  {
+    "taken_at": "2026-12-15T13:55:00Z",
+    "services": {
+      "checkout-api":     {"status": "degraded", "error_rate": 0.12, "baseline_error_rate": 0.003, "p95_ms": 640},
+      "user-profile-api": {"status": "healthy", "error_rate": 0.001, "baseline_error_rate": 0.001, "p95_ms": 97},
+      "search-api":       {"status": "degraded", "error_rate": 0.003, "baseline_error_rate": 0.002, "p95_ms": 1260},
+      "payments-worker":  {"status": "healthy", "error_rate": 0.000, "baseline_error_rate": 0.000, "p95_ms": 0},
+      "auth-service":     {"status": "healthy", "error_rate": 0.001, "baseline_error_rate": 0.001, "p95_ms": 61},
+      "notifications":    {"status": "healthy", "error_rate": 0.004, "baseline_error_rate": 0.004, "p95_ms": 150},
+      "web-frontend":     {"status": "healthy", "error_rate": 0.002, "baseline_error_rate": 0.002, "p95_ms": 305}
+    }
+  },
+  {
+    "taken_at": "2026-12-15T15:40:00Z",
+    "services": {
+      "checkout-api":     {"status": "healthy", "error_rate": 0.004, "baseline_error_rate": 0.003, "p95_ms": 220},
+      "user-profile-api": {"status": "healthy", "error_rate": 0.001, "baseline_error_rate": 0.001, "p95_ms": 96},
+      "search-api":       {"status": "degraded", "error_rate": 0.002, "baseline_error_rate": 0.002, "p95_ms": 1150},
+      "payments-worker":  {"status": "healthy", "error_rate": 0.000, "baseline_error_rate": 0.000, "p95_ms": 0},
+      "auth-service":     {"status": "healthy", "error_rate": 0.001, "baseline_error_rate": 0.001, "p95_ms": 60},
+      "notifications":    {"status": "healthy", "error_rate": 0.004, "baseline_error_rate": 0.004, "p95_ms": 150},
+      "web-frontend":     {"status": "healthy", "error_rate": 0.002, "baseline_error_rate": 0.002, "p95_ms": 300}
+    }
+  },
+  {
+    "taken_at": "2026-12-15T18:00:00Z",
+    "services": {
+      "checkout-api":     {"status": "degraded", "error_rate": 0.41, "baseline_error_rate": 0.003, "p95_ms": 900},
+      "user-profile-api": {"status": "degraded", "error_rate": 0.38, "baseline_error_rate": 0.001, "p95_ms": 400},
+      "search-api":       {"status": "healthy", "error_rate": 0.002, "baseline_error_rate": 0.002, "p95_ms": 390},
+      "payments-worker":  {"status": "healthy", "error_rate": 0.000, "baseline_error_rate": 0.000, "p95_ms": 0},
+      "auth-service":     {"status": "down", "error_rate": 0.97, "baseline_error_rate": 0.001, "p95_ms": 30},
+      "notifications":    {"status": "healthy", "error_rate": 0.004, "baseline_error_rate": 0.004, "p95_ms": 150},
+      "web-frontend":     {"status": "degraded", "error_rate": 0.22, "baseline_error_rate": 0.002, "p95_ms": 800}
+    }
+  }
+]
