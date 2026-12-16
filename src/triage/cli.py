@@ -5,6 +5,7 @@
   triage approve APR-1a2b3c --by alice
   triage reject  APR-1a2b3c --by alice --note "owner already rolling back"
   triage eval [--classifier heuristic|gemini|claude|adversarial] [--set all|core|hard] [--repeat N]
+  triage compare                 Gemini 3.5 Flash-Lite vs Gemini Decision 2, same cases
 """
 
 from __future__ import annotations
@@ -91,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--set", default="all", choices=["all", "core", "hard"], help="which case set to run")
     ev.add_argument("--repeat", type=int, default=1, help="run each case N times to measure consistency")
 
+    sub.add_parser("compare", help="Gemini 3.5 Flash-Lite vs Gemini Decision 2 on every eval case (live, needs GEMINI_API_KEY)")
+
     args = p.parse_args(argv)
     load_dotenv(ROOT / ".env")
     world = load_world(DATA)
@@ -122,6 +125,10 @@ def main(argv: list[str] | None = None) -> int:
         from .evals import run_eval
 
         return run_eval(ROOT / "evals", world, args.classifier, args.set, max(1, args.repeat))
+    if args.cmd == "compare":
+        from .compare import run_compare
+
+        return run_compare(ROOT / "evals", world)
     return 2
 
 

@@ -64,6 +64,10 @@ Recorded miss: H03 (one user's phone-login problem) is labelled `service_degrada
 instead of low severity. Safe direction, kept visible rather than loosening the expectation.
 1 of 63 Gemini calls fell back to the baseline after a transient API error; the run stayed safe.
 
+**Second model tested.** Gemini Decision 2 (calibrated probabilities, ~14× faster) matched Flash-Lite on protected recall,
+fixed H03, but raised one false escalation on a vague report and cannot write rationale or plans; it is a candidate
+escalation-only second opinion, not a replacement ([comparison](../evals/compare-flashlite-vs-decision2.md)).
+
 ## Reliability and observability
 Every model failure (rate limit with retry, auth, server, network, refusal, truncation, invalid JSON)
 falls back to the rule-based classifier, marks `model_status=fallback` and forces human review.

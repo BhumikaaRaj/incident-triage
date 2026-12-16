@@ -59,7 +59,8 @@ triage eval                                   # offline rule-based baseline, all
 triage eval --classifier adversarial          # worst-case model: gate invariants must still hold
 triage eval --classifier gemini --repeat 3    # live model, 3 runs per case for consistency
 triage eval --set hard                        # only the hard cases (or: core)
-pytest                                        # 74 tests, no network needed
+triage compare                                # Gemini 3.5 Flash-Lite vs Gemini Decision 2 (live)
+pytest                                        # 75 tests, no network needed
 ```
 
 Incident JSON format:
@@ -85,6 +86,7 @@ src/triage/
   tools.py            mock tools and the approval store
   trace.py            JSONL traces
   evals.py            eval runner
+  compare.py          Flash-Lite vs Decision 2 head-to-head
 tests/                pytest suite
 ```
 
@@ -102,3 +104,23 @@ tests/                pytest suite
 | Consistent across repeats | | | 20/21 |
 
 Claude is supported (`--classifier claude`) but was not measured: no Anthropic credentials here.
+
+## Model comparison: Gemini 3.5 Flash-Lite vs Gemini Decision 2
+
+Gemini Decision 2 is Google's Decisions API model: it answers structured questions (choice, yes/no, scale) with
+calibrated probabilities instead of writing text. `triage compare` gives both models the same report and evidence
+pack for all 21 cases, with the tripwires hidden, and compares their own judgement before the safety gate.
+Full per-case results: [evals/compare-flashlite-vs-decision2.md](evals/compare-flashlite-vs-decision2.md).
+
+| | Flash-Lite (generative) | Decision 2 |
+|---|---|---|
+| Category correct | 20/21 | 21/21 |
+| Urgency in expected band | 21/21 | 21/21 |
+| Protected incidents recognised | 10/10 | 10/10 |
+| False escalations | 0/10 | 1/10 (E05, the vague report) |
+| Median latency | 7.9 s | 0.56 s |
+
+Decision 2 fixed the one case Flash-Lite always misses (H03) and was least confident exactly there. It cannot write
+the summary, citations or action plan, so Flash-Lite stays the triage model; Decision 2 is the candidate for a fast
+second opinion on the protected-risk questions, added to the escalation-only channel with a high threshold.
+

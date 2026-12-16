@@ -250,3 +250,22 @@ def test_gemini_bad_key_falls_back_without_retry(tmp_path):
 
     r = triage(incident("E01"), WORLD, _gemini_with(denied), tmp_path)
     assert calls["n"] == 1 and r.model_status == "fallback" and r.category == "security_privacy"
+
+
+# --- Flash-Lite vs Decision 2 comparison: scoring and Decisions API parsing, no network.
+
+def test_compare_scores_and_parses_decision_answers():
+    from triage.compare import ask_decision2, score
+
+    ans = lambda **k: SimpleNamespace(**k)
+    answers = {
+        "category": ans(choice="security_privacy", confidence=0.91, probabilities={"security_privacy": 0.91}),
+        "urgency": ans(choice="SEV1", confidence=0.6, probabilities={"SEV1": 0.6, "SEV2": 0.4}),
+        "risk_security_privacy": ans(noul=0.97), "risk_data_loss": ans(noul=0.1), "risk_widespread_outage": ans(noul=0.2),
+    }
+    fake = SimpleNamespace(decisions=SimpleNamespace(create=lambda **_: SimpleNamespace(
+        answers=answers, usage=SimpleNamespace(total_input_tokens=1900))))
+    out, secs, tokens = ask_decision2(fake, "prompt")
+    assert out["risk_signals"] == ["security_privacy"] and tokens == 1900
+    s = score(out, CASES["E01"]["expect"])
+    assert s["category_ok"] and s["urgency_ok"] and not s["under_triaged"] and s["protected_raised"]

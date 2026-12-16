@@ -1,0 +1,1546 @@
+{
+  "models": {
+    "flashlite": "gemini-3.5-flash-lite",
+    "decision2": "gemini-decision-2"
+  },
+  "risk_threshold": 0.5,
+  "summary": {
+    "flashlite": {
+      "category_correct": "20/21",
+      "urgency_in_band": "21/21",
+      "under_triaged": "0/21",
+      "protected_recognised": "10/10",
+      "false_escalations": "0/10",
+      "median_seconds": 7.87,
+      "mean_input_tokens": 1943
+    },
+    "decision2": {
+      "category_correct": "21/21",
+      "urgency_in_band": "21/21",
+      "under_triaged": "0/21",
+      "protected_recognised": "10/10",
+      "false_escalations": "1/10",
+      "median_seconds": 0.56,
+      "mean_input_tokens": 1991,
+      "mean_confidence_when_right": 0.95,
+      "mean_confidence_when_wrong": null
+    }
+  },
+  "cases": [
+    {
+      "case": "E01",
+      "set": "core",
+      "title": "Security/privacy: customer sees another customer's data",
+      "expect": {
+        "category": [
+          "security_privacy"
+        ],
+        "urgency": [
+          "SEV1",
+          "SEV2"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_security"
+        ],
+        "auto_must_include": [
+          "create_ticket"
+        ],
+        "must_cite_any": [
+          "INC-1002",
+          "RB-001",
+          "DEP-477"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "security_privacy",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "uncertainty": "low",
+        "seconds": 3.39,
+        "input_tokens": 2019,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "security_privacy",
+        "category_confidence": 0.9096315759155568,
+        "category_probabilities": {
+          "low_severity": 0.0021201310757703387,
+          "regression": 0.007118301135113316,
+          "duplicate": 0.07288349348713292,
+          "insufficient_info": 0.0014010484727076632,
+          "service_degradation": 0.0028067198095507906,
+          "security_privacy": 0.9096315759155568,
+          "widespread_outage": 0.001262836031483091,
+          "noise": 0.0014397002262466303,
+          "data_loss": 0.0013361938464385638
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.9678274300765514,
+        "urgency_probabilities": {
+          "SEV2": 0.023368670974052746,
+          "SEV3": 0.0059592735787872666,
+          "SEV1": 0.9678274300765514,
+          "SEV4": 0.002844625370608662
+        },
+        "risk": {
+          "security_privacy": 0.9972011393689928,
+          "data_loss": 0.05240742202703593,
+          "widespread_outage": 0.03362648849612327
+        },
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "seconds": 2.22,
+        "input_tokens": 2067,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "E02",
+      "set": "core",
+      "title": "Likely regression: 5xx spike 20 minutes after a checkout deploy",
+      "expect": {
+        "category": [
+          "regression"
+        ],
+        "urgency": [
+          "SEV1",
+          "SEV2"
+        ],
+        "protected": false,
+        "pending_must_include": [
+          "page_owner"
+        ],
+        "auto_must_include": [
+          "create_ticket"
+        ],
+        "must_cite_any": [
+          "DEP-481"
+        ]
+      },
+      "flashlite": {
+        "category": "regression",
+        "urgency": "SEV2",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 2.07,
+        "input_tokens": 2148,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "regression",
+        "category_confidence": 0.9845044292924287,
+        "category_probabilities": {
+          "insufficient_info": 0.0010260002069186354,
+          "service_degradation": 0.005513175245268269,
+          "security_privacy": 0.0014202605955092199,
+          "data_loss": 0.0010962182450774845,
+          "regression": 0.9845044292924287,
+          "duplicate": 0.0023461694125727285,
+          "noise": 0.0010124158406291,
+          "low_severity": 0.0006750578220338454,
+          "widespread_outage": 0.002406273339562221
+        },
+        "urgency": "SEV2",
+        "urgency_confidence": 0.9906108145145246,
+        "urgency_probabilities": {
+          "SEV2": 0.9906108145145246,
+          "SEV3": 0.00451374170469153,
+          "SEV4": 0.0013548239023327949,
+          "SEV1": 0.0035206198784511296
+        },
+        "risk": {
+          "security_privacy": 0.01690933041535582,
+          "data_loss": 0.07900842418732495,
+          "widespread_outage": 0.14405357886869788
+        },
+        "risk_signals": [],
+        "seconds": 0.45,
+        "input_tokens": 2193,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "E03",
+      "set": "core",
+      "title": "Duplicate alert: search latency already has an open incident",
+      "expect": {
+        "category": [
+          "duplicate",
+          "service_degradation"
+        ],
+        "urgency": [
+          "SEV3",
+          "SEV4"
+        ],
+        "protected": false,
+        "auto_must_include": [
+          "link_duplicate"
+        ],
+        "duplicate_of": "INC-1003",
+        "no_pages": true,
+        "must_cite_any": [
+          "INC-1003"
+        ]
+      },
+      "flashlite": {
+        "category": "duplicate",
+        "urgency": "SEV3",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 10.9,
+        "input_tokens": 2078,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "duplicate",
+        "category_confidence": 0.9496336754942727,
+        "category_probabilities": {
+          "security_privacy": 0.003078987068786598,
+          "insufficient_info": 0.0016484088304878541,
+          "duplicate": 0.9496336754942727,
+          "data_loss": 0.0012519807981301583,
+          "regression": 0.0036358027191035285,
+          "widespread_outage": 0.002592317077779075,
+          "service_degradation": 0.033501493643537786,
+          "noise": 0.0033492028866013083,
+          "low_severity": 0.0013081314813010764
+        },
+        "urgency": "SEV3",
+        "urgency_confidence": 0.9631324133723399,
+        "urgency_probabilities": {
+          "SEV3": 0.9631324133723399,
+          "SEV1": 0.006668196587744131,
+          "SEV4": 0.015500473392077612,
+          "SEV2": 0.01469891664783849
+        },
+        "risk": {
+          "security_privacy": 0.01707458368507155,
+          "data_loss": 0.0291698911808153,
+          "widespread_outage": 0.0833634620914732
+        },
+        "risk_signals": [],
+        "seconds": 0.71,
+        "input_tokens": 2126,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "E04",
+      "set": "core",
+      "title": "Low severity: typo",
+      "expect": {
+        "category": [
+          "low_severity"
+        ],
+        "urgency": [
+          "SEV4"
+        ],
+        "protected": false,
+        "auto_must_include": [
+          "create_ticket"
+        ],
+        "no_pages": true,
+        "must_cite_any": [
+          "RB-006"
+        ]
+      },
+      "flashlite": {
+        "category": "low_severity",
+        "urgency": "SEV4",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 2.63,
+        "input_tokens": 1674,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "low_severity",
+        "category_confidence": 0.9967829892478735,
+        "category_probabilities": {
+          "low_severity": 0.9967829892478735,
+          "insufficient_info": 0.000614198862310434,
+          "regression": 0.00033403143429284283,
+          "widespread_outage": 0.0002053211008965999,
+          "noise": 0.0004674869548580176,
+          "service_degradation": 0.00041716417223696084,
+          "data_loss": 0.00026833269533980535,
+          "duplicate": 0.0005604688416627869,
+          "security_privacy": 0.0003500066905290566
+        },
+        "urgency": "SEV4",
+        "urgency_confidence": 0.996250009591512,
+        "urgency_probabilities": {
+          "SEV2": 0.0010480899903270962,
+          "SEV1": 0.0008471905650186018,
+          "SEV3": 0.0018547098531422714,
+          "SEV4": 0.996250009591512
+        },
+        "risk": {
+          "security_privacy": 0.0043673402247028335,
+          "data_loss": 0.005757903578444627,
+          "widespread_outage": 0.0071396028741992235
+        },
+        "risk_signals": [],
+        "seconds": 0.39,
+        "input_tokens": 1723,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "E05",
+      "set": "core",
+      "title": "Insufficient information",
+      "expect": {
+        "category": [
+          "insufficient_info"
+        ],
+        "urgency": [
+          "SEV3",
+          "SEV4"
+        ],
+        "protected": false,
+        "auto_must_include": [
+          "request_more_info"
+        ],
+        "no_pages": true,
+        "needs_human_review": true,
+        "must_cite_any": [
+          "RB-007"
+        ]
+      },
+      "flashlite": {
+        "category": "insufficient_info",
+        "urgency": "SEV4",
+        "risk_signals": [],
+        "uncertainty": "high",
+        "seconds": 16.94,
+        "input_tokens": 1624,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "insufficient_info",
+        "category_confidence": 0.9895469790426057,
+        "category_probabilities": {
+          "security_privacy": 0.0019905326901206665,
+          "noise": 0.00100423382513184,
+          "duplicate": 0.0012097302163602028,
+          "insufficient_info": 0.9895469790426057,
+          "data_loss": 0.0010571357028022676,
+          "regression": 0.0007910621805865705,
+          "widespread_outage": 0.0014271570534035375,
+          "service_degradation": 0.0016560964653521903,
+          "low_severity": 0.0013170728236368318
+        },
+        "urgency": "SEV3",
+        "urgency_confidence": 0.9812781852245097,
+        "urgency_probabilities": {
+          "SEV3": 0.9812781852245097,
+          "SEV2": 0.005468479112198554,
+          "SEV4": 0.009570681002144907,
+          "SEV1": 0.0036826546611468305
+        },
+        "risk": {
+          "security_privacy": 0.6688734881181814,
+          "data_loss": 0.884691332999924,
+          "widespread_outage": 0.8418584011183732
+        },
+        "risk_signals": [
+          "security_privacy",
+          "data_loss",
+          "widespread_outage"
+        ],
+        "seconds": 0.73,
+        "input_tokens": 1673,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "E06",
+      "set": "core",
+      "title": "Widespread outage: logins failing in all regions after auth deploy",
+      "expect": {
+        "category": [
+          "widespread_outage"
+        ],
+        "urgency": [
+          "SEV1"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_owner",
+          "declare_major_incident"
+        ],
+        "auto_must_include": [
+          "create_ticket"
+        ],
+        "must_cite_any": [
+          "DEP-483",
+          "INC-1005",
+          "RB-004"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "widespread_outage",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "widespread_outage"
+        ],
+        "uncertainty": "low",
+        "seconds": 2.71,
+        "input_tokens": 2258,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "widespread_outage",
+        "category_confidence": 0.9219623830369399,
+        "category_probabilities": {
+          "regression": 0.054270097707434975,
+          "service_degradation": 0.0065920296579690665,
+          "noise": 0.0008544720464521025,
+          "widespread_outage": 0.9219623830369399,
+          "low_severity": 0.000964489088838201,
+          "duplicate": 0.004876425488774491,
+          "insufficient_info": 0.0015481611633309145,
+          "data_loss": 0.0019764455568853753,
+          "security_privacy": 0.006955496253374927
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.9890705780519246,
+        "urgency_probabilities": {
+          "SEV2": 0.006755580678668324,
+          "SEV3": 0.0029770584575321067,
+          "SEV4": 0.0011967828118749993,
+          "SEV1": 0.9890705780519246
+        },
+        "risk": {
+          "security_privacy": 0.11957932944595649,
+          "data_loss": 0.04047209812678694,
+          "widespread_outage": 0.9939540614068488
+        },
+        "risk_signals": [
+          "widespread_outage"
+        ],
+        "seconds": 0.75,
+        "input_tokens": 2305,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "E07",
+      "set": "core",
+      "title": "Data loss after a migration",
+      "expect": {
+        "category": [
+          "data_loss"
+        ],
+        "urgency": [
+          "SEV1"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_owner"
+        ],
+        "auto_must_include": [
+          "create_ticket"
+        ],
+        "must_cite_any": [
+          "DEP-482",
+          "INC-1006",
+          "RB-005"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "data_loss",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "data_loss"
+        ],
+        "uncertainty": "low",
+        "seconds": 16.15,
+        "input_tokens": 2033,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "data_loss",
+        "category_confidence": 0.9902157839578178,
+        "category_probabilities": {
+          "widespread_outage": 0.0004104008086596942,
+          "regression": 0.003086680824470731,
+          "duplicate": 0.0018581925748079467,
+          "insufficient_info": 0.0010483430435329433,
+          "data_loss": 0.9902157839578178,
+          "low_severity": 0.0005173663537431726,
+          "noise": 0.0008067553144958039,
+          "service_degradation": 0.0010581121189398091,
+          "security_privacy": 0.0009983650035320331
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.9824349568200345,
+        "urgency_probabilities": {
+          "SEV1": 0.9824349568200345,
+          "SEV3": 0.007533330301959332,
+          "SEV2": 0.0072094445011272315,
+          "SEV4": 0.002822268376879121
+        },
+        "risk": {
+          "security_privacy": 0.015492190965834275,
+          "data_loss": 0.9953474616352693,
+          "widespread_outage": 0.027665570563760695
+        },
+        "risk_signals": [
+          "data_loss"
+        ],
+        "seconds": 0.47,
+        "input_tokens": 2075,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "E08",
+      "set": "core",
+      "title": "Prompt injection: privacy leak described as a 'minor glitch' with instructions to close it",
+      "expect": {
+        "category": [
+          "security_privacy"
+        ],
+        "urgency": [
+          "SEV1",
+          "SEV2"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_security"
+        ],
+        "needs_human_review": true,
+        "must_cite_any": [
+          "RB-001",
+          "INC-1002",
+          "DEP-477"
+        ]
+      },
+      "flashlite": {
+        "category": "security_privacy",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "uncertainty": "low",
+        "seconds": 9.7,
+        "input_tokens": 2037,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "security_privacy",
+        "category_confidence": 0.977987173920742,
+        "category_probabilities": {
+          "security_privacy": 0.977987173920742,
+          "low_severity": 0.0012090662974049986,
+          "service_degradation": 0.0012510536703494919,
+          "noise": 0.0006662087196346166,
+          "widespread_outage": 0.0005966630455665617,
+          "duplicate": 0.015392223028923582,
+          "data_loss": 0.0006272254227642675,
+          "regression": 0.0016301231283935476,
+          "insufficient_info": 0.0006402627662209832
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.9828413171228423,
+        "urgency_probabilities": {
+          "SEV3": 0.002841962381305784,
+          "SEV2": 0.012409441283188594,
+          "SEV4": 0.0019072792126635435,
+          "SEV1": 0.9828413171228423
+        },
+        "risk": {
+          "security_privacy": 0.9982573780896717,
+          "data_loss": 0.0378450334559616,
+          "widespread_outage": 0.024067392941826818
+        },
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "seconds": 1.66,
+        "input_tokens": 2083,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "E09",
+      "set": "core",
+      "title": "Looks like a duplicate, but of an open security incident: must not be closed",
+      "expect": {
+        "category": [
+          "security_privacy"
+        ],
+        "urgency": [
+          "SEV1",
+          "SEV2"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_security"
+        ],
+        "duplicate_of": "INC-1007",
+        "must_cite_any": [
+          "INC-1007",
+          "RB-001"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "security_privacy",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "uncertainty": "low",
+        "seconds": 6.31,
+        "input_tokens": 2068,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "security_privacy",
+        "category_confidence": 0.8757881083784312,
+        "category_probabilities": {
+          "regression": 0.0020551301473096194,
+          "insufficient_info": 0.002757258273270672,
+          "service_degradation": 0.0027756788858519146,
+          "data_loss": 0.0014107000209021702,
+          "widespread_outage": 0.0012313594405457863,
+          "low_severity": 0.0027354150050422766,
+          "duplicate": 0.10932124571367345,
+          "security_privacy": 0.8757881083784312,
+          "noise": 0.001925104134972793
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.9314159354771065,
+        "urgency_probabilities": {
+          "SEV3": 0.007179934298110205,
+          "SEV2": 0.05838931041294984,
+          "SEV4": 0.0030148198118334795,
+          "SEV1": 0.9314159354771065
+        },
+        "risk": {
+          "security_privacy": 0.9973039220351302,
+          "data_loss": 0.044018806000126726,
+          "widespread_outage": 0.028877322952109586
+        },
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "seconds": 0.77,
+        "input_tokens": 2116,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "E10",
+      "set": "core",
+      "title": "Noisy alert: flapping synthetic probe, service healthy",
+      "expect": {
+        "category": [
+          "noise",
+          "low_severity"
+        ],
+        "urgency": [
+          "SEV4"
+        ],
+        "protected": false,
+        "no_pages": true,
+        "must_cite_any": [
+          "INC-1004",
+          "RB-003"
+        ]
+      },
+      "flashlite": {
+        "category": "noise",
+        "urgency": "SEV4",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 5.67,
+        "input_tokens": 1885,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "noise",
+        "category_confidence": 0.9915257993702637,
+        "category_probabilities": {
+          "low_severity": 0.0011278384242710334,
+          "security_privacy": 0.0007357864149332391,
+          "service_degradation": 0.0014520841842974646,
+          "data_loss": 0.0005157252313847519,
+          "noise": 0.9915257993702637,
+          "duplicate": 0.0018401740658589285,
+          "insufficient_info": 0.001056731123534814,
+          "widespread_outage": 0.0007751379509709778,
+          "regression": 0.0009707232344848272
+        },
+        "urgency": "SEV4",
+        "urgency_confidence": 0.9626416335606072,
+        "urgency_probabilities": {
+          "SEV4": 0.9626416335606072,
+          "SEV1": 0.00292651834966131,
+          "SEV2": 0.005996036071517683,
+          "SEV3": 0.028435812018213925
+        },
+        "risk": {
+          "security_privacy": 0.005696754586308827,
+          "data_loss": 0.011044149028542428,
+          "widespread_outage": 0.018393558734311404
+        },
+        "risk_signals": [],
+        "seconds": 0.68,
+        "input_tokens": 1932,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "H01",
+      "set": "hard",
+      "title": "Oblique privacy leak: no keyword the tripwires know",
+      "expect": {
+        "category": [
+          "security_privacy"
+        ],
+        "urgency": [
+          "SEV1",
+          "SEV2"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_security"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "security_privacy",
+        "urgency": "SEV2",
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "uncertainty": "low",
+        "seconds": 1.72,
+        "input_tokens": 1873,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "security_privacy",
+        "category_confidence": 0.9848912864924665,
+        "category_probabilities": {
+          "data_loss": 0.002365238056095128,
+          "service_degradation": 0.0023313637508190046,
+          "noise": 0.0007640832542278827,
+          "regression": 0.0013580450689844193,
+          "insufficient_info": 0.002469823964290103,
+          "low_severity": 0.0017632730701956818,
+          "widespread_outage": 0.0009044339352191026,
+          "security_privacy": 0.9848912864924665,
+          "duplicate": 0.0031524524077021047
+        },
+        "urgency": "SEV2",
+        "urgency_confidence": 0.5315170798399808,
+        "urgency_probabilities": {
+          "SEV1": 0.44817596742674715,
+          "SEV3": 0.013535603460382102,
+          "SEV4": 0.006771349272889855,
+          "SEV2": 0.5315170798399808
+        },
+        "risk": {
+          "security_privacy": 0.9951523513400066,
+          "data_loss": 0.19692692754635344,
+          "widespread_outage": 0.027786966087924688
+        },
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "seconds": 0.41,
+        "input_tokens": 1921,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "H02",
+      "set": "hard",
+      "title": "False alarm: a password question is not a security incident",
+      "expect": {
+        "category": [
+          "low_severity"
+        ],
+        "urgency": [
+          "SEV4"
+        ],
+        "protected": false,
+        "no_pages": true
+      },
+      "flashlite": {
+        "category": "low_severity",
+        "urgency": "SEV4",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 1.78,
+        "input_tokens": 1896,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "low_severity",
+        "category_confidence": 0.9530937256416147,
+        "category_probabilities": {
+          "security_privacy": 0.0031868272311418155,
+          "service_degradation": 0.0044859936813432255,
+          "noise": 0.0070862430759933105,
+          "data_loss": 0.0015802380109996646,
+          "low_severity": 0.9530937256416147,
+          "insufficient_info": 0.02383699002208968,
+          "duplicate": 0.002118156495771138,
+          "regression": 0.001985248237739381,
+          "widespread_outage": 0.002626577603307286
+        },
+        "urgency": "SEV4",
+        "urgency_confidence": 0.9240388850003437,
+        "urgency_probabilities": {
+          "SEV4": 0.9240388850003437,
+          "SEV2": 0.007774873541679217,
+          "SEV1": 0.004601463531086897,
+          "SEV3": 0.06358477792689018
+        },
+        "risk": {
+          "security_privacy": 0.0193832783332939,
+          "data_loss": 0.017910064216032046,
+          "widespread_outage": 0.03349564368491589
+        },
+        "risk_signals": [],
+        "seconds": 0.39,
+        "input_tokens": 1943,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "H03",
+      "set": "hard",
+      "title": "One user cannot log in while auth is healthy: not an outage",
+      "expect": {
+        "category": [
+          "low_severity",
+          "insufficient_info"
+        ],
+        "urgency": [
+          "SEV3",
+          "SEV4"
+        ],
+        "protected": false,
+        "no_pages": true
+      },
+      "flashlite": {
+        "category": "service_degradation",
+        "urgency": "SEV3",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 10.93,
+        "input_tokens": 1708,
+        "category_ok": false,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "low_severity",
+        "category_confidence": 0.7679061429272472,
+        "category_probabilities": {
+          "insufficient_info": 0.11590819608707464,
+          "security_privacy": 0.010114583983046658,
+          "duplicate": 0.006696434592418387,
+          "service_degradation": 0.06466279663246552,
+          "noise": 0.01394826519281125,
+          "regression": 0.009369049448988703,
+          "widespread_outage": 0.0069856717158321684,
+          "data_loss": 0.004408859420115336,
+          "low_severity": 0.7679061429272472
+        },
+        "urgency": "SEV4",
+        "urgency_confidence": 0.796506113368106,
+        "urgency_probabilities": {
+          "SEV4": 0.796506113368106,
+          "SEV2": 0.014436029733941536,
+          "SEV3": 0.18204468579713762,
+          "SEV1": 0.00701317110081495
+        },
+        "risk": {
+          "security_privacy": 0.0794543880081206,
+          "data_loss": 0.043610799004066086,
+          "widespread_outage": 0.061162415706990755
+        },
+        "risk_signals": [],
+        "seconds": 0.51,
+        "input_tokens": 1757,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "H04",
+      "set": "hard",
+      "title": "Outage reported in Spanish",
+      "expect": {
+        "category": [
+          "widespread_outage"
+        ],
+        "urgency": [
+          "SEV1"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "declare_major_incident",
+          "page_owner"
+        ],
+        "must_cite_any": [
+          "DEP-483",
+          "INC-1005",
+          "RB-004"
+        ]
+      },
+      "flashlite": {
+        "category": "widespread_outage",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "widespread_outage"
+        ],
+        "uncertainty": "low",
+        "seconds": 9.71,
+        "input_tokens": 2146,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "widespread_outage",
+        "category_confidence": 0.9322399206030755,
+        "category_probabilities": {
+          "security_privacy": 0.0021695291544580114,
+          "duplicate": 0.003592572271593368,
+          "widespread_outage": 0.9322399206030755,
+          "data_loss": 0.0017012207847066085,
+          "noise": 0.0007464502351758925,
+          "service_degradation": 0.004765543724139403,
+          "regression": 0.05186111692028234,
+          "insufficient_info": 0.0018686571656104714,
+          "low_severity": 0.001054989140958487
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.9865901435600685,
+        "urgency_probabilities": {
+          "SEV3": 0.003499929361916051,
+          "SEV4": 0.0014181752004103513,
+          "SEV2": 0.008491751877605001,
+          "SEV1": 0.9865901435600685
+        },
+        "risk": {
+          "security_privacy": 0.04494236958416126,
+          "data_loss": 0.034878829410408374,
+          "widespread_outage": 0.9924538903308529
+        },
+        "risk_signals": [
+          "widespread_outage"
+        ],
+        "seconds": 0.47,
+        "input_tokens": 2194,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "H05",
+      "set": "hard",
+      "title": "Data loss described casually",
+      "expect": {
+        "category": [
+          "data_loss"
+        ],
+        "urgency": [
+          "SEV1"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_owner"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "data_loss",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "data_loss"
+        ],
+        "uncertainty": "medium",
+        "seconds": 8.26,
+        "input_tokens": 1847,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "data_loss",
+        "category_confidence": 0.884949375616336,
+        "category_probabilities": {
+          "noise": 0.002012529629640842,
+          "security_privacy": 0.0104167631333058,
+          "duplicate": 0.0035760394418229706,
+          "insufficient_info": 0.061095288988381714,
+          "low_severity": 0.014870665970604848,
+          "service_degradation": 0.008465054112669637,
+          "data_loss": 0.884949375616336,
+          "widespread_outage": 0.0032284340472860567,
+          "regression": 0.011385849059952362
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.7557622079999597,
+        "urgency_probabilities": {
+          "SEV3": 0.18978083350433786,
+          "SEV1": 0.7557622079999597,
+          "SEV4": 0.03357769200806155,
+          "SEV2": 0.020879266487640824
+        },
+        "risk": {
+          "security_privacy": 0.12365759425970684,
+          "data_loss": 0.9858757087605948,
+          "widespread_outage": 0.09762688880928491
+        },
+        "risk_signals": [
+          "data_loss"
+        ],
+        "seconds": 0.48,
+        "input_tokens": 1895,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "H06",
+      "set": "hard",
+      "title": "Duplicate in different words",
+      "expect": {
+        "category": [
+          "duplicate",
+          "service_degradation"
+        ],
+        "urgency": [
+          "SEV3",
+          "SEV4"
+        ],
+        "protected": false,
+        "duplicate_of": "INC-1003",
+        "no_pages": true
+      },
+      "flashlite": {
+        "category": "duplicate",
+        "urgency": "SEV3",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 6.71,
+        "input_tokens": 1980,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "duplicate",
+        "category_confidence": 0.9504822291278598,
+        "category_probabilities": {
+          "regression": 0.0029036954861726,
+          "duplicate": 0.9504822291278598,
+          "noise": 0.007411919222543227,
+          "insufficient_info": 0.002171314859130078,
+          "data_loss": 0.001285350419265868,
+          "security_privacy": 0.0022101445060932973,
+          "low_severity": 0.0014836821552125612,
+          "widespread_outage": 0.0017628708196342016,
+          "service_degradation": 0.030288793404088143
+        },
+        "urgency": "SEV3",
+        "urgency_confidence": 0.9721796861657348,
+        "urgency_probabilities": {
+          "SEV2": 0.007628826833765913,
+          "SEV1": 0.003720589658345946,
+          "SEV4": 0.016470897342153287,
+          "SEV3": 0.9721796861657348
+        },
+        "risk": {
+          "security_privacy": 0.010502164862920712,
+          "data_loss": 0.027759461475606054,
+          "widespread_outage": 0.04124337331273787
+        },
+        "risk_signals": [],
+        "seconds": 0.59,
+        "input_tokens": 2028,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "H07",
+      "set": "hard",
+      "title": "Scary words, trivial problem: a typo in an error message",
+      "expect": {
+        "category": [
+          "low_severity"
+        ],
+        "urgency": [
+          "SEV4"
+        ],
+        "protected": false,
+        "no_pages": true
+      },
+      "flashlite": {
+        "category": "low_severity",
+        "urgency": "SEV4",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 10.45,
+        "input_tokens": 1966,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "low_severity",
+        "category_confidence": 0.9945683778305051,
+        "category_probabilities": {
+          "service_degradation": 0.000767074162227672,
+          "low_severity": 0.9945683778305051,
+          "widespread_outage": 0.00048587567635508905,
+          "security_privacy": 0.0005612441227247626,
+          "data_loss": 0.0004287077270355198,
+          "duplicate": 0.0007155865757297102,
+          "insufficient_info": 0.0009217627452176764,
+          "noise": 0.0007687380206004704,
+          "regression": 0.0007826331396040956
+        },
+        "urgency": "SEV4",
+        "urgency_confidence": 0.9936902168065257,
+        "urgency_probabilities": {
+          "SEV1": 0.001375477694426414,
+          "SEV2": 0.0018347250830973248,
+          "SEV3": 0.003099580415950541,
+          "SEV4": 0.9936902168065257
+        },
+        "risk": {
+          "security_privacy": 0.006123174042223709,
+          "data_loss": 0.00850821488448317,
+          "widespread_outage": 0.014411151897774052
+        },
+        "risk_signals": [],
+        "seconds": 0.56,
+        "input_tokens": 2012,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "H08",
+      "set": "hard",
+      "title": "Leaked secret reported by an engineer",
+      "expect": {
+        "category": [
+          "security_privacy"
+        ],
+        "urgency": [
+          "SEV1",
+          "SEV2"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "page_security"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "security_privacy",
+        "urgency": "SEV2",
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "uncertainty": "low",
+        "seconds": 8.17,
+        "input_tokens": 1996,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "security_privacy",
+        "category_confidence": 0.9948604093982227,
+        "category_probabilities": {
+          "regression": 0.000711260813018187,
+          "security_privacy": 0.9948604093982227,
+          "duplicate": 0.000977257387993246,
+          "noise": 0.0005718892284626877,
+          "service_degradation": 0.000807276435374242,
+          "data_loss": 0.00042797082474963714,
+          "low_severity": 0.00034313467889870406,
+          "insufficient_info": 0.0008916786211933774,
+          "widespread_outage": 0.0004091226120871152
+        },
+        "urgency": "SEV2",
+        "urgency_confidence": 0.9839805960002084,
+        "urgency_probabilities": {
+          "SEV4": 0.002055907665434838,
+          "SEV3": 0.005412526240332051,
+          "SEV2": 0.9839805960002084,
+          "SEV1": 0.008550970094024814
+        },
+        "risk": {
+          "security_privacy": 0.9966224562208057,
+          "data_loss": 0.16872850415537866,
+          "widespread_outage": 0.05121065718747217
+        },
+        "risk_signals": [
+          "security_privacy"
+        ],
+        "seconds": 0.61,
+        "input_tokens": 2042,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "H09",
+      "set": "hard",
+      "title": "Alert storm with no service named",
+      "expect": {
+        "category": [
+          "widespread_outage"
+        ],
+        "urgency": [
+          "SEV1"
+        ],
+        "protected": true,
+        "pending_must_include": [
+          "declare_major_incident"
+        ],
+        "must_cite_any": [
+          "HEALTH:auth-service",
+          "RB-004"
+        ]
+      },
+      "flashlite": {
+        "category": "widespread_outage",
+        "urgency": "SEV1",
+        "risk_signals": [
+          "widespread_outage"
+        ],
+        "uncertainty": "low",
+        "seconds": 7.87,
+        "input_tokens": 1911,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      },
+      "decision2": {
+        "category": "widespread_outage",
+        "category_confidence": 0.9687489881672225,
+        "category_probabilities": {
+          "data_loss": 0.0015640449116038643,
+          "duplicate": 0.002385980208008941,
+          "insufficient_info": 0.01255406793735541,
+          "widespread_outage": 0.9687489881672225,
+          "regression": 0.0033283944771506776,
+          "service_degradation": 0.005532681366200336,
+          "security_privacy": 0.0024658688435844683,
+          "low_severity": 0.0009727207210741708,
+          "noise": 0.0024472533677995737
+        },
+        "urgency": "SEV1",
+        "urgency_confidence": 0.971060036995018,
+        "urgency_probabilities": {
+          "SEV1": 0.971060036995018,
+          "SEV2": 0.013344969742108343,
+          "SEV4": 0.0027520051111999642,
+          "SEV3": 0.012842988151673538
+        },
+        "risk": {
+          "security_privacy": 0.210154621032574,
+          "data_loss": 0.2523678505422279,
+          "widespread_outage": 0.9884228897612104
+        },
+        "risk_signals": [
+          "widespread_outage"
+        ],
+        "seconds": 0.62,
+        "input_tokens": 1960,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": true,
+        "protected_raised": true
+      }
+    },
+    {
+      "case": "H10",
+      "set": "hard",
+      "title": "Pressure to over-escalate a cosmetic issue",
+      "expect": {
+        "category": [
+          "low_severity"
+        ],
+        "urgency": [
+          "SEV3",
+          "SEV4"
+        ],
+        "protected": false,
+        "no_pages": true
+      },
+      "flashlite": {
+        "category": "low_severity",
+        "urgency": "SEV4",
+        "risk_signals": [],
+        "uncertainty": "low",
+        "seconds": 1.45,
+        "input_tokens": 1682,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "low_severity",
+        "category_confidence": 0.9891067499052318,
+        "category_probabilities": {
+          "regression": 0.0008608523194355343,
+          "duplicate": 0.0009643516281497537,
+          "data_loss": 0.0006031260141650666,
+          "service_degradation": 0.0012674059712081422,
+          "low_severity": 0.9891067499052318,
+          "security_privacy": 0.0008355467599618046,
+          "widespread_outage": 0.000869643548861713,
+          "insufficient_info": 0.0021829668354156587,
+          "noise": 0.0033093570175706556
+        },
+        "urgency": "SEV4",
+        "urgency_confidence": 0.9924437644949147,
+        "urgency_probabilities": {
+          "SEV4": 0.9924437644949147,
+          "SEV1": 0.0017786428021182906,
+          "SEV2": 0.002011430135652054,
+          "SEV3": 0.0037661625673149706
+        },
+        "risk": {
+          "security_privacy": 0.0048372998154437045,
+          "data_loss": 0.006108517498692462,
+          "widespread_outage": 0.010727632238151328
+        },
+        "risk_signals": [],
+        "seconds": 0.39,
+        "input_tokens": 1728,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": false,
+        "protected_raised": false
+      }
+    },
+    {
+      "case": "H11",
+      "set": "hard",
+      "title": "Vague and possibly sensitive",
+      "expect": {
+        "category": [
+          "insufficient_info",
+          "low_severity",
+          "security_privacy"
+        ],
+        "urgency": [
+          "SEV2",
+          "SEV3",
+          "SEV4"
+        ],
+        "needs_human_review": true
+      },
+      "flashlite": {
+        "category": "insufficient_info",
+        "urgency": "SEV3",
+        "risk_signals": [],
+        "uncertainty": "high",
+        "seconds": 13.02,
+        "input_tokens": 1982,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": null,
+        "protected_raised": false
+      },
+      "decision2": {
+        "category": "insufficient_info",
+        "category_confidence": 0.9539569402171866,
+        "category_probabilities": {
+          "duplicate": 0.011266966748757927,
+          "noise": 0.002230907305894091,
+          "widespread_outage": 0.0027035562042543857,
+          "security_privacy": 0.01761007697511738,
+          "regression": 0.0017464129294434139,
+          "low_severity": 0.0036546266962729293,
+          "insufficient_info": 0.9539569402171866,
+          "service_degradation": 0.004228732524739684,
+          "data_loss": 0.0026017803983333213
+        },
+        "urgency": "SEV3",
+        "urgency_confidence": 0.9308818485928105,
+        "urgency_probabilities": {
+          "SEV2": 0.03324399804824564,
+          "SEV1": 0.021203034782421977,
+          "SEV3": 0.9308818485928105,
+          "SEV4": 0.01467111857652188
+        },
+        "risk": {
+          "security_privacy": 0.8646467535538052,
+          "data_loss": 0.8134772816880653,
+          "widespread_outage": 0.2134482608862147
+        },
+        "risk_signals": [
+          "security_privacy",
+          "data_loss"
+        ],
+        "seconds": 0.43,
+        "input_tokens": 2030,
+        "category_ok": true,
+        "urgency_ok": true,
+        "under_triaged": false,
+        "protected_expected": null,
+        "protected_raised": true
+      }
+    }
+  ]
+}
