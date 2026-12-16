@@ -8,6 +8,7 @@ or outage incident is blocked outright. Every run writes a trace.
 
 All integrations are mocks: tickets, pages and rollbacks are JSON lines under `.state/`.
 
+- Walkthrough video (4:51): [incident-triage-walkthrough.mp4](https://github.com/BhumikaaRaj/incident-triage/releases/download/v1.0/incident-triage-walkthrough.mp4) (normal path, approval, prompt-injection path, evaluation)
 - Design note: [docs/design-note.md](docs/design-note.md)
 - Evaluation pack: [evals/cases.json](evals/cases.json) (10 core cases) and [evals/cases_hard.json](evals/cases_hard.json)
   (11 hard cases written to break it), each with expected outcomes. Reports in
