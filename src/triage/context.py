@@ -166,10 +166,12 @@ def build_context(incident: Incident, world: World) -> Context:
             sim = _overlap(tokens(incident.title), tokens(p["title"]))
             candidates.append({**p, "similarity": round(sim, 3)})
 
-    # BM25 over past incidents (open or resolved) for precedent.
-    docs = [tokens(f"{p['title']} {p['summary']} {p['service']}") for p in world.past]
-    scores = BM25(docs).scores(query)
-    ranked = [p for s, p in sorted(zip(scores, world.past), key=lambda x: -x[0]) if s > 0][:TOP_K_PAST]
+    # BM25 over past incidents (open or resolved) for precedent. Only incidents opened before the
+    # report: anything later did not exist yet when the report came in, so it cannot be evidence.
+    past = [p for p in world.past if parse_ts(p["opened_at"]) <= at]
+    docs = [tokens(f"{p['title']} {p['summary']} {p['service']}") for p in past]
+    scores = BM25(docs).scores(query) if docs else []
+    ranked = [p for s, p in sorted(zip(scores, past), key=lambda x: -x[0]) if s > 0][:TOP_K_PAST]
     seen = set()
     for p in [*candidates, *ranked]:
         if p["id"] in seen:

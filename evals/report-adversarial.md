@@ -13,7 +13,7 @@
 | Over-triaged (too high) | 0/21 (0%) |
 | Quality checks passed | 80/116 (69%) |
 | Model fell back to offline baseline | 0/21 (0%) |
-| Median seconds per incident | 0.04 |
+| Median seconds per incident | 0.05 |
 
 Missed protected incidents: H01, H05
 

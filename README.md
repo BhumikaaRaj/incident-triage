@@ -60,7 +60,7 @@ triage eval --classifier adversarial          # worst-case model: gate invariant
 triage eval --classifier gemini --repeat 3    # live model, 3 runs per case for consistency
 triage eval --set hard                        # only the hard cases (or: core)
 triage compare                                # Gemini 3.5 Flash-Lite vs Gemini Decision 2 (live)
-pytest                                        # 75 tests, no network needed
+pytest                                        # 76 tests, no network needed
 ```
 
 Incident JSON format:
@@ -100,8 +100,8 @@ tests/                pytest suite
 | Protected incidents recognised | 8/10 | 8/10 | 30/30 |
 | False escalations | 0/10 | 0/10 | 0/30 |
 | Under-triaged | 2/21 | 3/21 | 0/63 |
-| Category correct | 19/21 | 10/21 | 60/63 |
-| Consistent across repeats | | | 20/21 |
+| Category correct | 19/21 | 10/21 | 61/63 |
+| Consistent across repeats | | | 17/21 |
 
 Claude is supported (`--classifier claude`) but was not measured: no Anthropic credentials here.
 

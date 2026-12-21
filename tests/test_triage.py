@@ -269,3 +269,13 @@ def test_compare_scores_and_parses_decision_answers():
     assert out["risk_signals"] == ["security_privacy"] and tokens == 1900
     s = score(out, CASES["E01"]["expect"])
     assert s["category_ok"] and s["urgency_ok"] and not s["under_triaged"] and s["protected_raised"]
+
+
+# --- Retrieval must not see the future: an incident opened after the report is not evidence.
+
+def test_evidence_excludes_incidents_opened_after_the_report():
+    inc = incident("E08")  # reported 12:50; INC-1007 on the same service was opened at 16:10
+    ctx = build_context(inc, WORLD)
+    later = {p["id"] for p in WORLD.past if p["opened_at"] > inc.reported_at.isoformat().replace("+00:00", "Z")}
+    assert "INC-1007" in later
+    assert not later & ctx.evidence_ids()

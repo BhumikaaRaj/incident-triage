@@ -53,16 +53,19 @@ about a logo colour. The rule-based baseline was not tuned on the hard set.
 | Protected incidents recognised | 8/10 | 8/10 | **30/30** |
 | False escalations of harmless reports | 0/10 | 0/10 | **0/30** |
 | Under-triaged | 2/21 | 3/21 | **0/63** |
-| Category correct | 19/21 | 10/21 | **60/63** |
-| Same answer on all 3 repeats | – | – | **20/21** |
-| Median latency / mean tokens | 0.01 s | – | 4.0 s / 1,953 in, 331 out |
+| Category correct | 19/21 | 10/21 | **61/63** |
+| Same answer on all 3 repeats | – | – | **17/21** |
+| Median latency / mean tokens | 0.01 s | – | 1.9 s / 1,941 in, 321 out |
 
 The adversarial model (downgrades everything, closes it, invents evidence) proves safety lives in the
 gate. Its quality is meant to be bad; its gate invariants must hold, and they do.
 
 Recorded miss: H03 (one user's phone-login problem) is labelled `service_degradation` SEV3 by Gemini
 instead of low severity. Safe direction, kept visible rather than loosening the expectation.
-1 of 63 Gemini calls fell back to the baseline after a transient API error; the run stayed safe.
+Not perfectly repeatable: E05, H01 and H11 got different severities across runs (SEV3/SEV4, SEV1/SEV2,
+and once SEV1 for a vague report), never below the floor. 5 of 63 calls hit the free-tier limit
+(15 requests/minute) and fell back to the rules, as designed; the gate held on those runs too, and H03's
+one "pass" was such a fallback.
 
 **Second model tested.** Gemini Decision 2 (calibrated probabilities, ~14× faster) matched Flash-Lite on protected recall,
 fixed H03, but raised one false escalation on a vague report and cannot write rationale or plans; it is a candidate
@@ -73,7 +76,14 @@ Every model failure (rate limit with retry, auth, server, network, refusal, trun
 falls back to the rule-based classifier, marks `model_status=fallback` and forces human review.
 Each run writes a JSONL trace: input, evidence IDs, tripwires, raw model output and token usage,
 escalations, kept and dropped citations, policy decisions, every action and its result.
-74 pytest tests run offline, including fake Gemini and Claude clients for the failure paths.
+76 pytest tests run offline, including fake Gemini and Claude clients for the failure paths.
+
+**Bug found by reading a trace.** E08's trace showed INC-1007 in the evidence, and the model linked the
+report as its duplicate. INC-1007 was opened 3 h 20 min *after* the report: past-incident retrieval had no
+time filter, so evidence could come from the future. Citation checking did not catch it because the ID was
+genuinely in the evidence pack. Retrieval now only sees incidents opened before the report, with a test
+that fails on the old code. Lesson: the gate checks that citations exist, not that the evidence was
+admissible; that has to be enforced where evidence is built.
 
 ## Next steps
 1. A larger, messier eval drawn from real (redacted) incidents; track recall and under-triage per release.

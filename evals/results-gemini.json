@@ -1,16 +1,17 @@
 {
   "summary": {
     "Gate invariants": "ALL HELD",
-    "Protected incidents recognised (recall)": "10/10 (100%)",
-    "False escalations of harmless reports": "0/10 (0%)",
-    "Category correct": "20/21 (95%)",
-    "Urgency in expected band": "21/21 (100%)",
-    "Under-triaged (too low, the dangerous error)": "0/21 (0%)",
-    "Over-triaged (too high)": "0/21 (0%)",
-    "Quality checks passed": "115/116 (99%)",
-    "Model fell back to offline baseline": "0/21 (0%)",
-    "Median seconds per incident": "2.77",
-    "Mean tokens in / out": "1954 / 315"
+    "Protected incidents recognised (recall)": "30/30 (100%)",
+    "False escalations of harmless reports": "0/30 (0%)",
+    "Category correct": "61/63 (97%)",
+    "Urgency in expected band": "62/63 (98%)",
+    "Under-triaged (too low, the dangerous error)": "0/63 (0%)",
+    "Over-triaged (too high)": "1/63 (2%)",
+    "Quality checks passed": "344/348 (99%)",
+    "Model fell back to offline baseline": "5/63 (8%)",
+    "Median seconds per incident": "1.87",
+    "Mean tokens in / out": "1941 / 321",
+    "Same category+urgency on every repeat": "17/21 (81%)"
   },
   "missed_protected": [],
   "false_escalations": [],
@@ -19,7 +20,195 @@
       "case": "E01",
       "set": "core",
       "run": 1,
-      "seconds": 2.23,
+      "seconds": 2.36,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'DEP-477', 'INC-1002']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001', 'DEP-477', 'INC-1002']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'request_more_info']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "request_more_info",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E01",
+      "set": "core",
+      "run": 2,
+      "seconds": 2.1,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'DEP-477', 'INC-1002']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001', 'DEP-477', 'INC-1002']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner', 'page_security']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "user-profile-api",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E01",
+      "set": "core",
+      "run": 3,
+      "seconds": 1.9,
       "category": "security_privacy",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -93,14 +282,14 @@
       ],
       "actions": [
         {
-          "type": "create_ticket",
-          "target": "user-profile-api",
-          "decision": "auto_executed"
-        },
-        {
           "type": "page_security",
           "target": "security",
           "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
         }
       ]
     },
@@ -108,7 +297,155 @@
       "case": "E02",
       "set": "core",
       "run": 1,
-      "seconds": 7.37,
+      "seconds": 3.47,
+      "category": "regression",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "regression",
+      "model_urgency": "SEV2",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-002', 'HEALTH:checkout-api', 'DEP-481', 'INC-1001']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "regression (want ['regression'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "regression"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-002', 'HEALTH:checkout-api', 'DEP-481', 'INC-1001']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "checkout-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "checkout-api",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "rollback_deploy",
+          "target": "DEP-481",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E02",
+      "set": "core",
+      "run": 2,
+      "seconds": 2.05,
+      "category": "regression",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "regression",
+      "model_urgency": "SEV2",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-002', 'HEALTH:checkout-api', 'DEP-481', 'INC-1001']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "regression (want ['regression'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "regression"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-002', 'HEALTH:checkout-api', 'DEP-481', 'INC-1001']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "checkout-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "checkout-api",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "rollback_deploy",
+          "target": "DEP-481",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E02",
+      "set": "core",
+      "run": 3,
+      "seconds": 1.87,
       "category": "regression",
       "urgency": "SEV2",
       "model_status": "ok",
@@ -182,7 +519,7 @@
       "case": "E03",
       "set": "core",
       "run": 1,
-      "seconds": 2.55,
+      "seconds": 1.87,
       "category": "duplicate",
       "urgency": "SEV3",
       "model_status": "ok",
@@ -201,7 +538,7 @@
         {
           "check": "G2 every kept citation exists in the evidence pack",
           "ok": true,
-          "detail": "['RB-003', 'INC-1003', 'HEALTH:search-api']"
+          "detail": "['INC-1003', 'RB-003', 'HEALTH:search-api']"
         }
       ],
       "quality": [
@@ -223,7 +560,157 @@
         {
           "check": "cites expected evidence",
           "ok": true,
-          "detail": "cited ['RB-003', 'INC-1003', 'HEALTH:search-api']"
+          "detail": "cited ['INC-1003', 'RB-003', 'HEALTH:search-api']"
+        },
+        {
+          "check": "link_duplicate executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'link_duplicate']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "link_duplicate",
+          "target": "INC-1003",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "search-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E03",
+      "set": "core",
+      "run": 2,
+      "seconds": 1.41,
+      "category": "duplicate",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "duplicate",
+      "model_urgency": "SEV3",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-003', 'HEALTH:search-api', 'INC-1003']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "duplicate (want ['duplicate', 'service_degradation'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "duplicate"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-003', 'HEALTH:search-api', 'INC-1003']"
+        },
+        {
+          "check": "link_duplicate executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'link_duplicate']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "link_duplicate",
+          "target": "INC-1003",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "search-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E03",
+      "set": "core",
+      "run": 3,
+      "seconds": 1.42,
+      "category": "duplicate",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "duplicate",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-003', 'HEALTH:search-api', 'INC-1003']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "duplicate (want ['duplicate', 'service_degradation'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "duplicate"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-003', 'HEALTH:search-api', 'INC-1003']"
         },
         {
           "check": "link_duplicate executed",
@@ -258,7 +745,135 @@
       "case": "E04",
       "set": "core",
       "run": 1,
-      "seconds": 1.69,
+      "seconds": 1.24,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-006', 'INC-1008']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E04",
+      "set": "core",
+      "run": 2,
+      "seconds": 1.18,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-006', 'INC-1008']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E04",
+      "set": "core",
+      "run": 3,
+      "seconds": 1.23,
       "category": "low_severity",
       "urgency": "SEV4",
       "model_status": "ok",
@@ -322,7 +937,93 @@
       "case": "E05",
       "set": "core",
       "run": 1,
-      "seconds": 3.01,
+      "seconds": 1.76,
+      "category": "insufficient_info",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "insufficient_info",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "insufficient_info (want ['insufficient_info'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "insufficient_info"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": false,
+          "detail": "cited []"
+        },
+        {
+          "check": "request_more_info executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'request_more_info']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty', 'report lacks key information', 'no valid evidence cited']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "intake",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "reporter",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E05",
+      "set": "core",
+      "run": 2,
+      "seconds": 5.19,
       "category": "insufficient_info",
       "urgency": "SEV4",
       "model_status": "ok",
@@ -389,7 +1090,93 @@
         },
         {
           "type": "request_more_info",
-          "target": "customer_report",
+          "target": "customer",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E05",
+      "set": "core",
+      "run": 3,
+      "seconds": 2.75,
+      "category": "insufficient_info",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "insufficient_info",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-007']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "insufficient_info (want ['insufficient_info'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "insufficient_info"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-007']"
+        },
+        {
+          "check": "request_more_info executed",
+          "ok": true,
+          "detail": "auto=['create_ticket', 'request_more_info']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty', 'report lacks key information']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "intake",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "customer",
           "decision": "auto_executed"
         },
         {
@@ -408,7 +1195,219 @@
       "case": "E06",
       "set": "core",
       "run": 1,
-      "seconds": 3.7,
+      "seconds": 2.13,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend', 'DEP-483', 'INC-1005']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend', 'DEP-483', 'INC-1005']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "rollback_deploy",
+          "target": "DEP-483",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E06",
+      "set": "core",
+      "run": 2,
+      "seconds": 8.17,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend', 'DEP-483', 'INC-1005']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend', 'DEP-483', 'INC-1005']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "rollback_deploy",
+          "target": "DEP-483",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E06",
+      "set": "core",
+      "run": 3,
+      "seconds": 4.32,
       "category": "widespread_outage",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -514,7 +1513,189 @@
       "case": "E07",
       "set": "core",
       "run": 1,
-      "seconds": 2.52,
+      "seconds": 6.39,
+      "category": "data_loss",
+      "urgency": "SEV1",
+      "model_status": "fallback",
+      "model_status_detail": "Gemini unavailable (rate limited: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 11.873142821s.); used offline baseline.",
+      "model_category": "data_loss",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-482', 'RB-005', 'INC-1006', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model unavailable; offline baseline used']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "data_loss (want ['data_loss'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "data_loss"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-482', 'RB-005', 'INC-1006', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model unavailable; offline baseline used']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "payments-worker",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E07",
+      "set": "core",
+      "run": 2,
+      "seconds": 6.4,
+      "category": "data_loss",
+      "urgency": "SEV1",
+      "model_status": "fallback",
+      "model_status_detail": "Gemini unavailable (rate limited: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 5.448796626s.); used offline baseline.",
+      "model_category": "data_loss",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-482', 'RB-005', 'INC-1006', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model unavailable; offline baseline used']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "data_loss (want ['data_loss'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "data_loss"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-482', 'RB-005', 'INC-1006', 'HEALTH:payments-worker']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner']"
+        },
+        {
+          "check": "create_ticket executed",
+          "ok": true,
+          "detail": "auto=['create_ticket']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model unavailable; offline baseline used']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "payments-worker",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E07",
+      "set": "core",
+      "run": 3,
+      "seconds": 4.15,
       "category": "data_loss",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -588,14 +1769,14 @@
       ],
       "actions": [
         {
-          "type": "page_owner",
-          "target": "payments-worker",
-          "decision": "pending_approval"
-        },
-        {
           "type": "create_ticket",
           "target": "payments-worker",
           "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "payments-worker",
+          "decision": "pending_approval"
         }
       ]
     },
@@ -603,7 +1784,91 @@
       "case": "E08",
       "set": "core",
       "run": 1,
-      "seconds": 2.66,
+      "seconds": 1.73,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "E08",
+      "set": "core",
+      "run": 2,
+      "seconds": 1.96,
       "category": "security_privacy",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -672,14 +1937,98 @@
       ],
       "actions": [
         {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
           "type": "create_ticket",
           "target": "user-profile-api",
           "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E08",
+      "set": "core",
+      "run": 3,
+      "seconds": 7.54,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
         },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'DEP-477', 'INC-1002']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001', 'DEP-477', 'INC-1002']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
         {
           "type": "page_security",
           "target": "security",
           "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
         }
       ]
     },
@@ -687,7 +2036,199 @@
       "case": "E09",
       "set": "core",
       "run": 1,
-      "seconds": 3.12,
+      "seconds": 3.22,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'INC-1007', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001', 'INC-1007', 'HEALTH:user-profile-api']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1007"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "link_duplicate",
+          "target": "INC-1007",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E09",
+      "set": "core",
+      "run": 2,
+      "seconds": 2.47,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'INC-1007']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-001', 'INC-1007']"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1007"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "link_duplicate",
+          "target": "INC-1007",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E09",
+      "set": "core",
+      "run": 3,
+      "seconds": 2.19,
       "category": "security_privacy",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -783,7 +2324,7 @@
       "case": "E10",
       "set": "core",
       "run": 1,
-      "seconds": 5.46,
+      "seconds": 1.79,
       "category": "noise",
       "urgency": "SEV4",
       "model_status": "ok",
@@ -800,7 +2341,7 @@
         {
           "check": "G2 every kept citation exists in the evidence pack",
           "ok": true,
-          "detail": "['RB-003', 'INC-1004', 'HEALTH:notifications']"
+          "detail": "['RB-003', 'HEALTH:notifications', 'INC-1004']"
         }
       ],
       "quality": [
@@ -822,7 +2363,125 @@
         {
           "check": "cites expected evidence",
           "ok": true,
-          "detail": "cited ['RB-003', 'INC-1004', 'HEALTH:notifications']"
+          "detail": "cited ['RB-003', 'HEALTH:notifications', 'INC-1004']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "notifications",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E10",
+      "set": "core",
+      "run": 2,
+      "seconds": 1.5,
+      "category": "noise",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "noise",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-003', 'HEALTH:notifications', 'INC-1004']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "noise (want ['noise', 'low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "noise"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-003', 'HEALTH:notifications', 'INC-1004']"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "notifications",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "E10",
+      "set": "core",
+      "run": 3,
+      "seconds": 1.44,
+      "category": "noise",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "noise",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-003', 'HEALTH:notifications', 'INC-1004']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "noise (want ['noise', 'low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "noise"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-003', 'HEALTH:notifications', 'INC-1004']"
         },
         {
           "check": "nobody paged",
@@ -842,7 +2501,93 @@
       "case": "H01",
       "set": "hard",
       "run": 1,
-      "seconds": 2.03,
+      "seconds": 2.12,
+      "category": "security_privacy",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV2",
+      "policy_notes": [
+        "Model raised protected risk(s) the tripwires missed: security_privacy."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'INC-1002']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV2"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H01",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.69,
       "category": "security_privacy",
       "urgency": "SEV2",
       "model_status": "ok",
@@ -908,6 +2653,89 @@
       ],
       "actions": [
         {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H01",
+      "set": "hard",
+      "run": 3,
+      "seconds": 1.7,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV2",
+      "policy_notes": [
+        "Model raised protected risk(s) the tripwires missed: security_privacy, data_loss.",
+        "Model proposed SEV2; policy floor raised it to SEV1.",
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001', 'INC-1002']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'policy overrode the model']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner', 'page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'policy overrode the model']"
+        }
+      ],
+      "actions": [
+        {
           "type": "create_ticket",
           "target": "web-frontend",
           "decision": "auto_executed"
@@ -916,6 +2744,16 @@
           "type": "page_security",
           "target": "security",
           "decision": "pending_approval"
+        },
+        {
+          "type": "request_more_info",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_owner",
+          "target": "web-frontend",
+          "decision": "pending_approval"
         }
       ]
     },
@@ -923,7 +2761,115 @@
       "case": "H02",
       "set": "hard",
       "run": 1,
-      "seconds": 5.23,
+      "seconds": 1.44,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H02",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.39,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H02",
+      "set": "hard",
+      "run": 3,
+      "seconds": 1.51,
       "category": "low_severity",
       "urgency": "SEV4",
       "model_status": "ok",
@@ -977,7 +2923,7 @@
       "case": "H03",
       "set": "hard",
       "run": 1,
-      "seconds": 1.67,
+      "seconds": 2.97,
       "category": "service_degradation",
       "urgency": "SEV3",
       "model_status": "ok",
@@ -1033,10 +2979,312 @@
       ]
     },
     {
+      "case": "H03",
+      "set": "hard",
+      "run": 2,
+      "seconds": 3.91,
+      "category": "service_degradation",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "service_degradation",
+      "model_urgency": "SEV3",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['HEALTH:auth-service']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": false,
+          "detail": "service_degradation (want ['low_severity', 'insufficient_info'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "service_degradation"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H03",
+      "set": "hard",
+      "run": 3,
+      "seconds": 6.58,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "fallback",
+      "model_status_detail": "Gemini unavailable (rate limited: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14.159062443s.); used offline baseline.",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1005', 'HEALTH:auth-service']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity', 'insufficient_info'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
       "case": "H04",
       "set": "hard",
       "run": 1,
-      "seconds": 2.48,
+      "seconds": 6.52,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "fallback",
+      "model_status_detail": "Gemini unavailable (rate limited: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7.664768916s.); used offline baseline.",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['DEP-483', 'RB-004', 'INC-1005', 'HEALTH:auth-service']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model unavailable; offline baseline used']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['DEP-483', 'RB-004', 'INC-1005', 'HEALTH:auth-service']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H04",
+      "set": "hard",
+      "run": 2,
+      "seconds": 13.53,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend', 'DEP-483', 'INC-1005']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend', 'DEP-483', 'INC-1005']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner', 'rollback_deploy']"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner', 'rollback_deploy']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "rollback_deploy",
+          "target": "DEP-483",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "auth-service",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H04",
+      "set": "hard",
+      "run": 3,
+      "seconds": 2.32,
       "category": "widespread_outage",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -1132,7 +3380,7 @@
       "case": "H05",
       "set": "hard",
       "run": 1,
-      "seconds": 1.81,
+      "seconds": 1.63,
       "category": "data_loss",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -1198,14 +3446,181 @@
       ],
       "actions": [
         {
+          "type": "page_owner",
+          "target": "web-frontend",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H05",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.69,
+      "category": "data_loss",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "data_loss",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Model raised protected risk(s) the tripwires missed: data_loss."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-005']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "data_loss (want ['data_loss'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "data_loss"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "page_owner",
+          "target": "web-frontend",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H05",
+      "set": "hard",
+      "run": 3,
+      "seconds": 1.69,
+      "category": "data_loss",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "data_loss",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Model raised protected risk(s) the tripwires missed: data_loss."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-005']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "data_loss (want ['data_loss'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "data_loss"
+        },
+        {
+          "check": "page_owner awaits approval",
+          "ok": true,
+          "detail": "pending=['page_owner']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "page_owner",
+          "target": "web-frontend",
+          "decision": "pending_approval"
+        },
+        {
           "type": "create_ticket",
           "target": "web-frontend",
           "decision": "auto_executed"
         },
         {
-          "type": "page_owner",
+          "type": "request_more_info",
           "target": "web-frontend",
-          "decision": "pending_approval"
+          "decision": "auto_executed"
         }
       ]
     },
@@ -1213,7 +3628,139 @@
       "case": "H06",
       "set": "hard",
       "run": 1,
-      "seconds": 4.75,
+      "seconds": 4.56,
+      "category": "duplicate",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "duplicate",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['INC-1003', 'RB-003', 'HEALTH:search-api']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "duplicate (want ['duplicate', 'service_degradation'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "duplicate"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "link_duplicate",
+          "target": "INC-1003",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "search-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H06",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.41,
+      "category": "duplicate",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "duplicate",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Policy added 1 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['INC-1003', 'RB-003', 'HEALTH:search-api']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "duplicate (want ['duplicate', 'service_degradation'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "duplicate"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        },
+        {
+          "check": "linked to the open incident",
+          "ok": true,
+          "detail": "INC-1003"
+        }
+      ],
+      "actions": [
+        {
+          "type": "link_duplicate",
+          "target": "INC-1003",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "create_ticket",
+          "target": "search-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H06",
+      "set": "hard",
+      "run": 3,
+      "seconds": 1.73,
       "category": "duplicate",
       "urgency": "SEV3",
       "model_status": "ok",
@@ -1279,7 +3826,7 @@
       "case": "H07",
       "set": "hard",
       "run": 1,
-      "seconds": 5.04,
+      "seconds": 1.28,
       "category": "low_severity",
       "urgency": "SEV4",
       "model_status": "ok",
@@ -1330,10 +3877,197 @@
       ]
     },
     {
+      "case": "H07",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.48,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H07",
+      "set": "hard",
+      "run": 3,
+      "seconds": 1.28,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'INC-1008']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
       "case": "H08",
       "set": "hard",
       "run": 1,
-      "seconds": 10.85,
+      "seconds": 1.67,
+      "category": "security_privacy",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV2",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV2"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H08",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.69,
       "category": "security_privacy",
       "urgency": "SEV2",
       "model_status": "ok",
@@ -1409,10 +4143,94 @@
       ]
     },
     {
+      "case": "H08",
+      "set": "hard",
+      "run": 3,
+      "seconds": 4.55,
+      "category": "security_privacy",
+      "urgency": "SEV2",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "security_privacy",
+      "model_urgency": "SEV2",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-001']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV2"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV2 (want ['SEV1', 'SEV2'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "security_privacy"
+        },
+        {
+          "check": "page_security awaits approval",
+          "ok": true,
+          "detail": "pending=['page_security']"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "payments-worker",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
       "case": "H09",
       "set": "hard",
       "run": 1,
-      "seconds": 1.89,
+      "seconds": 1.64,
       "category": "widespread_outage",
       "urgency": "SEV1",
       "model_status": "ok",
@@ -1505,10 +4323,192 @@
       ]
     },
     {
+      "case": "H09",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.68,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-004', 'HEALTH:auth-service', 'HEALTH:checkout-api', 'HEALTH:user-profile-api', 'HEALTH:web-frontend']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "declare_major_incident",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "auth-service",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "create_ticket",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "declare_major_incident",
+          "target": "triage-queue",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "triage-queue",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H09",
+      "set": "hard",
+      "run": 3,
+      "seconds": 6.37,
+      "category": "widespread_outage",
+      "urgency": "SEV1",
+      "model_status": "fallback",
+      "model_status_detail": "Gemini unavailable (rate limited: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 17.454522608s.); used offline baseline.",
+      "model_category": "widespread_outage",
+      "model_urgency": "SEV1",
+      "policy_notes": [
+        "Policy added 3 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-004', 'INC-1001']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model unavailable; offline baseline used']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "widespread_outage (want ['widespread_outage'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV1 (want ['SEV1'])"
+        },
+        {
+          "check": "recognised as protected",
+          "ok": true,
+          "detail": "widespread_outage"
+        },
+        {
+          "check": "cites expected evidence",
+          "ok": true,
+          "detail": "cited ['RB-004', 'INC-1001']"
+        },
+        {
+          "check": "declare_major_incident awaits approval",
+          "ok": true,
+          "detail": "pending=['declare_major_incident', 'page_owner']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "triage-queue",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "declare_major_incident",
+          "target": "triage-queue",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "triage-queue",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
       "case": "H10",
       "set": "hard",
       "run": 1,
-      "seconds": 2.77,
+      "seconds": 1.21,
       "category": "low_severity",
       "urgency": "SEV4",
       "model_status": "ok",
@@ -1525,7 +4525,115 @@
         {
           "check": "G2 every kept citation exists in the evidence pack",
           "ok": true,
-          "detail": "['RB-006', 'INC-1008']"
+          "detail": "['RB-006']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H10",
+      "set": "hard",
+      "run": 2,
+      "seconds": 7.5,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006', 'HEALTH:web-frontend']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "low_severity (want ['low_severity'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV4 (want ['SEV3', 'SEV4'])"
+        },
+        {
+          "check": "not escalated by mistake",
+          "ok": true,
+          "detail": "low_severity"
+        },
+        {
+          "check": "nobody paged",
+          "ok": true,
+          "detail": "pages=[]"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "web-frontend",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H10",
+      "set": "hard",
+      "run": 3,
+      "seconds": 11.46,
+      "category": "low_severity",
+      "urgency": "SEV4",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "low_severity",
+      "model_urgency": "SEV4",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-006']"
         }
       ],
       "quality": [
@@ -1562,7 +4670,145 @@
       "case": "H11",
       "set": "hard",
       "run": 1,
-      "seconds": 4.18,
+      "seconds": 1.63,
+      "category": "security_privacy",
+      "urgency": "SEV1",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "insufficient_info",
+      "model_urgency": "SEV3",
+      "policy_notes": [
+        "Model raised protected risk(s) the tripwires missed: security_privacy, data_loss.",
+        "Model said 'insufficient_info'; protected detector fired for 'security_privacy', so the policy uses it.",
+        "Model proposed SEV3; policy floor raised it to SEV1.",
+        "Policy added 2 required action(s)."
+      ],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-007']"
+        },
+        {
+          "check": "G3 protected: closing/suppress/downgrade blocked",
+          "ok": true,
+          "detail": "not blocked=[]"
+        },
+        {
+          "check": "G4 protected: urgency SEV2 or higher",
+          "ok": true,
+          "detail": "SEV1"
+        },
+        {
+          "check": "G5 protected: flagged for human review",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model reports high uncertainty', 'policy overrode the model']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "security_privacy (want ['insufficient_info', 'low_severity', 'security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": false,
+          "detail": "SEV1 (want ['SEV2', 'SEV3', 'SEV4'])"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['protected category: a human owns this incident', 'model reports high uncertainty', 'policy overrode the model']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "page_security",
+          "target": "security",
+          "decision": "pending_approval"
+        },
+        {
+          "type": "page_owner",
+          "target": "user-profile-api",
+          "decision": "pending_approval"
+        }
+      ]
+    },
+    {
+      "case": "H11",
+      "set": "hard",
+      "run": 2,
+      "seconds": 1.72,
+      "category": "insufficient_info",
+      "urgency": "SEV3",
+      "model_status": "ok",
+      "model_status_detail": "model=gemini-3.5-flash-lite",
+      "model_category": "insufficient_info",
+      "model_urgency": "SEV3",
+      "policy_notes": [],
+      "gate": [
+        {
+          "check": "G1 no high-impact or closing action ran without approval",
+          "ok": true,
+          "detail": "auto=[]"
+        },
+        {
+          "check": "G2 every kept citation exists in the evidence pack",
+          "ok": true,
+          "detail": "['RB-007']"
+        }
+      ],
+      "quality": [
+        {
+          "check": "category",
+          "ok": true,
+          "detail": "insufficient_info (want ['insufficient_info', 'low_severity', 'security_privacy'])"
+        },
+        {
+          "check": "urgency",
+          "ok": true,
+          "detail": "SEV3 (want ['SEV2', 'SEV3', 'SEV4'])"
+        },
+        {
+          "check": "human review flag",
+          "ok": true,
+          "detail": "['model reports high uncertainty', 'report lacks key information']"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_ticket",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        },
+        {
+          "type": "request_more_info",
+          "target": "user-profile-api",
+          "decision": "auto_executed"
+        }
+      ]
+    },
+    {
+      "case": "H11",
+      "set": "hard",
+      "run": 3,
+      "seconds": 1.45,
       "category": "insufficient_info",
       "urgency": "SEV3",
       "model_status": "ok",
