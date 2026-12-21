@@ -76,7 +76,7 @@ Every model failure (rate limit with retry, auth, server, network, refusal, trun
 falls back to the rule-based classifier, marks `model_status=fallback` and forces human review.
 Each run writes a JSONL trace: input, evidence IDs, tripwires, raw model output and token usage,
 escalations, kept and dropped citations, policy decisions, every action and its result.
-76 pytest tests run offline, including fake Gemini and Claude clients for the failure paths.
+78 pytest tests run offline, including fake Gemini and Claude clients for the failure paths.
 
 **Bug found by reading a trace.** E08's trace showed INC-1007 in the evidence, and the model linked the
 report as its duplicate. INC-1007 was opened 3 h 20 min *after* the report: past-incident retrieval had no
@@ -84,6 +84,11 @@ time filter, so evidence could come from the future. Citation checking did not c
 genuinely in the evidence pack. Retrieval now only sees incidents opened before the report, with a test
 that fails on the old code. Lesson: the gate checks that citations exist, not that the evidence was
 admissible; that has to be enforced where evidence is built.
+
+**Gate made default-deny.** Reviewing the gate, its last branch auto-ran any action that was not high-impact
+or closing. The model can only name the 11 schema actions, but a new action added later and left out of
+the policy lists would have run with no human. Now only actions on the low-impact list run on their own;
+anything else waits for approval, and a test checks every action type sits in exactly one list.
 
 ## Next steps
 1. A larger, messier eval drawn from real (redacted) incidents; track recall and under-triage per release.

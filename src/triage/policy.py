@@ -129,10 +129,14 @@ def apply_policy(
             decision, why = "pending_approval", "High-impact action: needs human approval."
             if a.type == "rollback_deploy" and a.target not in deploy_ids:
                 decision, why = "blocked", f"Rollback target '{a.target}' is not a recent deploy of this service."
-        else:
+        elif a.type in LOW_IMPACT:
             decision, why = "auto_executed", "Low-impact and reversible."
             if a.type == "link_duplicate" and a.target not in known_incidents:
                 decision, why = "blocked", f"Unknown incident '{a.target}'."
+        else:
+            # Default deny: only actions named as low-impact run on their own. An action added later
+            # and never classified waits for a human instead of running by accident.
+            decision, why = "pending_approval", "Action not on the low-impact list: needs human approval."
         gated.append(GatedAction(type=a.type, target=a.target, reason=a.reason, origin=origin,
                                  decision=decision, policy_reason=why))
 

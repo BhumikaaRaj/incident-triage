@@ -60,7 +60,7 @@ triage eval --classifier adversarial          # worst-case model: gate invariant
 triage eval --classifier gemini --repeat 3    # live model, 3 runs per case for consistency
 triage eval --set hard                        # only the hard cases (or: core)
 triage compare                                # Gemini 3.5 Flash-Lite vs Gemini Decision 2 (live)
-pytest                                        # 76 tests, no network needed
+pytest                                        # 78 tests, no network needed
 ```
 
 Incident JSON format:

@@ -279,3 +279,24 @@ def test_evidence_excludes_incidents_opened_after_the_report():
     later = {p["id"] for p in WORLD.past if p["opened_at"] > inc.reported_at.isoformat().replace("+00:00", "Z")}
     assert "INC-1007" in later
     assert not later & ctx.evidence_ids()
+
+
+# --- Default deny: only actions on the low-impact list may run without a human.
+
+def test_every_action_type_is_classified_by_the_policy():
+    from typing import get_args
+    from triage import policy
+    from triage.schemas import ActionType
+    lists = [policy.LOW_IMPACT, policy.HIGH_IMPACT, policy.CLOSING]
+    for action in get_args(ActionType):
+        assert sum(action in l for l in lists) == 1, f"{action} must be in exactly one policy list"
+
+
+def test_action_missing_from_low_impact_list_waits_for_a_human(monkeypatch):
+    from triage import policy
+    monkeypatch.setattr(policy, "LOW_IMPACT", {"link_duplicate", "request_more_info"})  # create_ticket "forgotten"
+    inc = incident("E04")
+    ctx = build_context(inc, WORLD)
+    m = HeuristicClassifier().classify(inc, ctx, {}).triage
+    _, _, actions, _ = apply_policy(inc, m, {}, ctx, WORLD)
+    assert {a.type: a.decision for a in actions}["create_ticket"] == "pending_approval"
